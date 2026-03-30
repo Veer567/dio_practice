@@ -2,6 +2,12 @@ class ApiEndPoint {
 
   ApiEndPoint._();
 
+  //common
+  static const String mimeJson = 'application/json';
+  static const String mimeFormData = 'multip  art/form-data';
+  static const String mimeURLEncoded = 'application/x-www-form-urlencoded';
+  static const dynamic defaultRequestForCallBack = {"screen": "mobile"};
+
   //dummyJson
   static const String dummyBaseUrl = 'https://dummyjson.com';
 
@@ -9,7 +15,7 @@ class ApiEndPoint {
   static const String logout = '/auth/logout';
   static const String me     = '/auth/me';
 
-  // ─── TMDB ────────────────────────────────────
+  //TMDB
   static const String tmdbBaseUrl = 'https://api.themoviedb.org/3';
   static const String tmdbApiKey  = 'ed8483dbc8b2ecf6efa7b2288401b1b9';
 

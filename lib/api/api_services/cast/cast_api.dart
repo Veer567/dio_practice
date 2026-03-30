@@ -1,0 +1,30 @@
+import 'package:dio_practice/api/api_end_point.dart';
+
+import '../../api_client.dart';
+import '../../model/common/ApiResponse.dart';
+import '../../model/request/movie/movie_list_request.dart';
+import '../../model/response/movie/credits_response.dart';
+import '../../model/response/movie/movie_list_response.dart';
+
+class CastService {
+  final _client = client;
+
+  //to get info of cast members
+  Future<ApiResponse<CreditsResponse>> getCredits(int movieId) {
+    return _client.request<CreditsResponse>(
+      url: '${ApiEndPoint.movie}/$movieId${ApiEndPoint.credits}',
+      method: HttpMethod.get,
+      fromJson: CreditsResponse.fromJson,
+    );
+  }
+
+  //to get similar movies
+  Future<ApiResponse<MovieListResponse>> getSimilarMovies(int movieId, MovieListRequest request) {
+    return _client.request<MovieListResponse>(
+      url: '${ApiEndPoint.movie}/$movieId${ApiEndPoint.similar}',
+      method: HttpMethod.get,
+      queryParams: request.toQueryParams(),
+      fromJson: MovieListResponse.fromJson,
+    );
+  }
+}

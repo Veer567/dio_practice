@@ -1,8 +1,10 @@
 import 'package:dio_practice/core/routes/route.dart';
 import 'package:dio_practice/core/routes/routes_name.dart';
-import 'package:dio_practice/screens/auth/LoginScreen.dart';
+import 'package:dio_practice/intial_bindind.dart';
+import 'package:dio_practice/res/string.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
 
@@ -25,15 +27,18 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Dio Demo',
+      title: AppString.appName,
       theme: ThemeData.dark(
         useMaterial3: true
       ),
 
       initialRoute: RoutesName.splash,
-      onGenerateRoute: AppRoutes.generateRoute,
+      getPages: AppRoutes.pages,
+
+      initialBinding: IntialBindind(),
+
     );
   }
 }

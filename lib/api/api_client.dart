@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:dio_practice/api/api_end_point.dart';
-import 'package:dio_practice/api/model/common/ApiResponse.dart';
+import 'package:dio_practice/api/model/common/api_response.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 // Global instance — import this in services

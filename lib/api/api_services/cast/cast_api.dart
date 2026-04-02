@@ -1,13 +1,18 @@
 import 'package:dio_practice/api/api_end_point.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 
 import '../../api_client.dart';
-import '../../model/common/ApiResponse.dart';
+import '../../model/common/api_response.dart';
 import '../../model/request/movie/movie_list_request.dart';
 import '../../model/response/movie/credits_response.dart';
 import '../../model/response/movie/movie_list_response.dart';
 
 class CastService {
-  final _client = client;
+  final ApiClient _client = Get.find<ApiClient>();
+
+
+
 
   //to get info of cast members
   Future<ApiResponse<CreditsResponse>> getCredits(int movieId) {

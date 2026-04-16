@@ -16,6 +16,7 @@ class AppString {
   static const String welcomeBack =
       'Welcome back! Please enter \n your details';
   static const String forgot = 'Forgot Password?';
+  static const String or = 'OR';
 
   //Home Screen
 

@@ -10,15 +10,37 @@ import '../../screens/detail/detail_binding.dart';
 import '../../screens/detail/detail_controller.dart';
 import '../../screens/detail/detail_view.dart';
 
-class SimilarMovieCard extends StatelessWidget {
+class SimilarMovieCard extends GetResponsiveWidget<DetailController> {
   final MovieItem movie;
 
-  const SimilarMovieCard({super.key, required this.movie});
+   SimilarMovieCard({super.key, required this.movie});
 
   @override
-  Widget build(BuildContext context) {
+  Widget? phone() => _buildCard(
+    cardWidth: 36.w,
+    cardHeight: 20.h,
+    textWidth: 35.w,
+    padding: 3.w,
+    fontSize: 14.sp,
+  );
+
+  @override
+  Widget? tablet() => _buildCard(
+    cardWidth: 20.w,
+    cardHeight: 25.h,
+    textWidth: 21.w,
+    padding: 2.w,
+    fontSize: 13.sp,
+  );
+
+  Widget _buildCard({
+    required double cardWidth,
+    required double cardHeight,
+    required double textWidth,
+    required double padding,
+    required double fontSize,
+  }) {
     return GestureDetector(
-      // similar_movie_card.dart
       onTap: () {
         Get.delete<DetailController>(force: true);
         Get.to(
@@ -29,7 +51,7 @@ class SimilarMovieCard extends StatelessWidget {
         );
       },
       child: Padding(
-        padding: EdgeInsets.only(right: 3.w),
+        padding: EdgeInsets.only(right: padding),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -37,26 +59,37 @@ class SimilarMovieCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
               child: movie.posterUrl != null
                   ? CachedNetworkImage(
-                    imageUrl: movie.posterUrl!,
-                    width: 36.w,
-                    height: 20.h,
-                    fit: BoxFit.cover,
-                  )
+                imageUrl: movie.posterUrl!,
+                width: cardWidth,
+                height: cardHeight,
+                fit: BoxFit.cover,
+                placeholder: (context, url) => SizedBox(
+                  width: cardWidth,
+                  height: cardHeight,
+                  child: const Center(child: CircularProgressIndicator()),
+                ),
+                errorWidget: (context, url, error) => SizedBox(
+                  width: cardWidth,
+                  height: cardHeight,
+                  child: const Icon(Icons.broken_image, color: Colors.grey),
+                ),
+              )
                   : SizedBox(
-                width: 36.w,
-                height: 20.h,
-                child: Icon(Icons.image),
+                width: cardWidth,
+                height: cardHeight,
+                child: const Icon(Icons.image),
               ),
             ),
             SizedBox(height: 1.h),
             SizedBox(
-              width: 35.w,
+              width: textWidth,
               child: Text(
                 movie.title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AppFont.font14.copyWith(
-                    color: AppColors.white
+                  color: AppColors.white,
+                  fontSize: fontSize,
                 ),
               ),
             ),
@@ -66,4 +99,3 @@ class SimilarMovieCard extends StatelessWidget {
     );
   }
 }
-

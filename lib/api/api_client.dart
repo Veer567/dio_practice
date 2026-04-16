@@ -3,6 +3,20 @@ import 'package:dio_practice/api/api_end_point.dart';
 import 'package:dio_practice/api/model/common/api_response.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
+/*Service calls request()
+↓
+getApiClient() picks correct Dio (auth or tmdb)
+↓
+Interceptors run (add api_key, log request)
+↓
+HTTP request sent
+↓
+Response received → converted to ApiResponse<T> via fromJson
+↓
+Error? → catchError() → human readable message
+↓
+Returns ApiResponse<T> back to controller*/
+
 // Global instance — import this in services
 final client = ApiClient();
 
@@ -31,7 +45,7 @@ class ApiClient {
     );
   }
 
-  // ── Named clients ────────────────────────────
+  // Named clients
   Dio _createAuthClient() {
     final dio = _createBaseClient(ApiEndPoint.dummyBaseUrl);
     dio.interceptors.add(_logInterceptor());
@@ -53,7 +67,7 @@ class ApiClient {
     return dio;
   }
 
-  // ── getApiClient ─────────────────────────────
+  // getApiClient
   // Returns the correct Dio instance based on isAuth flag
   // Optionally overrides Content-Type (e.g. for multipart)
   Future<Dio> getApiClient({

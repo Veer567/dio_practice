@@ -130,19 +130,42 @@ class _HomeScreenState extends State<HomeScreen>
 
 
 //Movie Card
-class MovieCard extends StatelessWidget {
+class MovieCard extends GetResponsiveWidget {
   final MovieItem movie;
   final VoidCallback onTap;
 
-  const MovieCard({super.key, required this.movie, required this.onTap});
+   MovieCard({super.key, required this.movie, required this.onTap});
 
   @override
-  Widget build(BuildContext context) {
+  Widget? phone() => _buildCard(
+    cardHeight: 17.h,
+    imageWidth: 25.w,
+    imageHeight: 13.h,
+    verticalPadding: 1.h,
+    horizontalPadding: 2.w,
+  );
+
+  @override
+  Widget? tablet() => _buildCard(
+    cardHeight: 25.h,
+    imageWidth: 23.w,
+    imageHeight: 15.h,
+    verticalPadding: 2.h,
+    horizontalPadding: 1.w,
+  );
+
+  Widget _buildCard({
+    required double cardHeight,
+    required double imageWidth,
+    required double imageHeight,
+    required double verticalPadding,
+    required double horizontalPadding,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: SizedBox(
-        height: 20.h,
-        width: .maxFinite,
+        height: cardHeight,
+        width: double.maxFinite,
         child: Card(
           margin: EdgeInsets.symmetric(horizontal: 3.w, vertical: 1.h),
           child: Row(
@@ -158,16 +181,20 @@ class MovieCard extends StatelessWidget {
                   aspectRatio: 2 / 3,
                   child: CachedNetworkImage(
                     imageUrl: movie.posterUrl!,
-                    width: 25.w,
-                    height: 15.h,
-                    fit: BoxFit.fitWidth,
-                    placeholder: (context, url) => Icon(Icons.image),
+                    width: imageWidth,
+                    height: imageHeight,
+                    fit: BoxFit.contain,
+                      placeholder: (context, url) => SizedBox(
+                        width: imageWidth,
+                        height: cardHeight,
+                        child: const Center(child: CircularProgressIndicator()),
+                      )
                   ),
                 )
                     : SizedBox(
-                  width: 25.w,
-                  height: 15.h,
-                  child: Icon(Icons.movie_outlined),
+                  width: imageWidth,
+                  height: imageHeight,
+                  child: const Icon(Icons.movie_outlined),
                 ),
               ),
               SizedBox(width: 1.w),
@@ -175,8 +202,8 @@ class MovieCard extends StatelessWidget {
               Expanded(
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    vertical: 2.h,
-                    horizontal: 1.w,
+                    vertical: verticalPadding,
+                    horizontal: horizontalPadding,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -185,11 +212,9 @@ class MovieCard extends StatelessWidget {
                         movie.title,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: AppFont.font16.copyWith(
-                            fontWeight: .w700
-                        ),
+                        style: AppFont.font16.copyWith(fontWeight: FontWeight.w700),
                       ),
-                      Spacer(),
+                      const Spacer(),
                       Row(
                         children: [
                           const Icon(Icons.star, color: Colors.amber, size: 16),
@@ -200,19 +225,17 @@ class MovieCard extends StatelessWidget {
                           ),
                         ],
                       ),
-                      Spacer(),
+                      const Spacer(),
                       Text(
                         movie.releaseDate,
                         style: AppFont.font14.copyWith(fontSize: 13.sp),
                       ),
-                      Spacer(),
+                      const Spacer(flex: 2),
                       Text(
                         movie.overview,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: AppFont.font14.copyWith(
-                            fontWeight: .w500
-                        ),
+                        style: AppFont.font14.copyWith(fontWeight: FontWeight.w500),
                       ),
                     ],
                   ),

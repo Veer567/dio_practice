@@ -8,7 +8,7 @@ import 'package:dio_practice/res/string.dart';
 import 'package:dio_practice/screens/detail/detail_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:responsive_sizer/responsive_sizer.dart' hide ScreenType;
 
 import '../../api/model/response/movie/cast_member.dart';
 
@@ -207,7 +207,7 @@ class DetailScreen extends GetView<DetailController> {
                         Obx(() {
                           if (controller.cast.isEmpty) return SizedBox();
                           return SizedBox(
-                            height: 6.h,
+                            height: 7.h,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount: controller.cast.take(10).length,
@@ -225,8 +225,10 @@ class DetailScreen extends GetView<DetailController> {
                         SizedBox(height: 2.h),
                         Obx(() {
                           if (controller.similar.isEmpty) return SizedBox();
+                          final isTablet = MediaQuery.of(Get.context!).size.shortestSide >= 600;
+
                           return SizedBox(
-                            height: 30.h,
+                            height: isTablet ? 30.h : 25.h,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount: controller.similar.length,
@@ -272,7 +274,7 @@ class DetailScreen extends GetView<DetailController> {
   Widget _trailerButton() {
     return ElevatedButton.icon(
       style: ElevatedButton.styleFrom(
-        fixedSize: Size(30.w, 5.h),
+
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.h),
@@ -293,8 +295,6 @@ class DetailScreen extends GetView<DetailController> {
   // Download & Share
   Widget _iconActionButton(IconData icon) {
     return Container(
-      width: 12.w,
-      height: 5.h,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: AppColors.dark200,
@@ -328,20 +328,43 @@ class DetailScreen extends GetView<DetailController> {
 }
 
 //Cast Card
-class CastCard extends StatelessWidget {
+class CastCard extends GetResponsiveWidget {
   final CastMember member;
 
-  const CastCard({super.key, required this.member});
+   CastCard({super.key, required this.member});
 
   @override
-  Widget build(BuildContext context) {
+  Widget? phone() => _buildCard(
+    radius: 28,
+    nameWidth: 20.w,
+    nameHeight: 2.h,
+    charWidth: 18.w,
+    padding: 12,
+  );
+
+  @override
+  Widget? tablet() => _buildCard(
+    radius: 32,
+    nameWidth: 15.w,
+    nameHeight: 3.h,
+    charWidth: 12.w,
+    padding: 16,
+  );
+
+  Widget _buildCard({
+    required double radius,
+    required double nameWidth,
+    required double nameHeight,
+    required double charWidth,
+    required double padding,
+  }) {
     return Padding(
-      padding: const EdgeInsets.only(right: 16),
+      padding: EdgeInsets.only(right: padding),
       child: Row(
         children: [
-          // Circular avatar
+          // ── Circular Avatar ────────────────────────
           CircleAvatar(
-            radius: 32,
+            radius: radius,
             backgroundImage: member.profileUrl != null
                 ? CachedNetworkImageProvider(member.profileUrl!)
                 : null,
@@ -349,32 +372,30 @@ class CastCard extends StatelessWidget {
                 ? Text(member.name[0], style: AppFont.font18)
                 : null,
           ),
-          SizedBox(width: 6),
+          SizedBox(width: 2.w),
+          // ── Name & Character ───────────────────────
           Column(
-            mainAxisAlignment: .center,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SizedBox(
-                width: 120,
+                height: nameHeight,
+                width: nameWidth,
                 child: Text(
                   member.name,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
-                  style: AppFont.font14.copyWith(
-                      color: AppColors.white
-                  ),
+                  style: AppFont.font14.copyWith(color: AppColors.white),
                 ),
               ),
               SizedBox(
-                width: 70,
+                width: charWidth,
                 child: Text(
                   member.character,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
-                  style: AppFont.font14.copyWith(
-                    color: AppColors.white,
-                  ),
+                  style: AppFont.font14.copyWith(color: AppColors.grey),
                 ),
               ),
             ],
@@ -384,4 +405,3 @@ class CastCard extends StatelessWidget {
     );
   }
 }
-

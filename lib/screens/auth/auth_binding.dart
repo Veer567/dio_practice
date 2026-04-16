@@ -7,7 +7,8 @@ class AuthBinding extends Bindings {
   @override
   void dependencies() {
     Get.put(SecureStorage());
-    Get.lazyPut<AuthService>(() => AuthService());  // No argument needed
+
+    Get.lazyPut<AuthService>(() => AuthService());
     Get.lazyPut<AuthController>(() => AuthController());
   }
 }

@@ -9,7 +9,7 @@ import '../../model/request/movie/search_service.dart';
 import '../../model/response/movie/movie_list_response.dart';
 
 class SearchService {
-  final ApiClient _client = Get.find<ApiClient>();
+  final ApiClient _client = ApiClient();
 
 
   // CancelToken cancels the previous request

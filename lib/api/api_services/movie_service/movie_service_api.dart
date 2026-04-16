@@ -12,10 +12,7 @@ import '../../model/response/movie/movie_detail_response.dart';
 
 
 class MovieService {
-  final ApiClient _client = Get.find<ApiClient>();
-
-
-
+  final ApiClient _client = ApiClient();
 
   Future<ApiResponse<MovieListResponse>> getPopularMovies(
     MovieListRequest request,

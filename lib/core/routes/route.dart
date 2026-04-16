@@ -4,7 +4,7 @@ import 'package:dio_practice/screens/auth/auth_view.dart';
 import 'package:dio_practice/screens/detail/detail_binding.dart';
 import 'package:dio_practice/screens/detail/detail_view.dart';
 import 'package:dio_practice/screens/home/home_binding.dart';
-import 'package:dio_practice/screens/home/home_screen.dart';
+import 'package:dio_practice/screens/home/home_view.dart';
 import 'package:dio_practice/screens/search/search_binding.dart';
 import 'package:dio_practice/screens/search/search_view.dart';
 import 'package:dio_practice/screens/splash/splash_binding.dart';

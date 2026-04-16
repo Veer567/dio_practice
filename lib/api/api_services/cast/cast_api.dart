@@ -9,10 +9,7 @@ import '../../model/response/movie/credits_response.dart';
 import '../../model/response/movie/movie_list_response.dart';
 
 class CastService {
-  final ApiClient _client = Get.find<ApiClient>();
-
-
-
+  final ApiClient _client = ApiClient();
 
   //to get info of cast members
   Future<ApiResponse<CreditsResponse>> getCredits(int movieId) {

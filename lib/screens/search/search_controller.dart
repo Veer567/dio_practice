@@ -6,15 +6,16 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 class SearchyController extends GetxController {
-  final SearchService _searchService = Get.find();   // or SearchService() if not using Get.find
+  final SearchService _searchService =
+      Get.find(); // or SearchService() if not using Get.find
 
   final searchController = TextEditingController();
 
   // Reactive State
   final RxList<MovieItem> searchResults = <MovieItem>[].obs;
-  final  isLoading = false.obs;
-  final errorMessage = RxString('');   // or RxnString()
-  final  query = ''.obs;
+  final isLoading = false.obs;
+  final errorMessage = RxString(''); // or RxnString()
+  final query = ''.obs;
 
   Timer? _debounce;
 
@@ -23,6 +24,14 @@ class SearchyController extends GetxController {
     super.onInit();
     // Listen to text changes
     searchController.addListener(_onSearchChanged);
+  }
+
+  @override
+  void onClose() {
+    _debounce?.cancel();
+    searchController.dispose();
+    _searchService.cancel();
+    super.onClose();
   }
 
   void _onSearchChanged() {
@@ -69,13 +78,5 @@ class SearchyController extends GetxController {
     searchController.clear();
     searchResults.clear();
     errorMessage.value = '';
-  }
-
-  @override
-  void onClose() {
-    _debounce?.cancel();
-    searchController.dispose();
-    _searchService.cancel();        // if your service has cancel method
-    super.onClose();
   }
 }

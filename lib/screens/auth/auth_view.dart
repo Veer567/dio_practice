@@ -1,7 +1,9 @@
 import 'package:dio_practice/res/font.dart';
+import 'package:dio_practice/res/images_assets.dart';
 import 'package:dio_practice/res/string.dart';
 import 'package:dio_practice/res/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
@@ -45,7 +47,163 @@ class LoginScreen extends GetView<AuthController> {
 
                   SizedBox(height: 6.h),
 
-                  // ── Username field ──────────────────────
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  // Username field
                   TextFormField(
                     autofocus: true,
                     onChanged: controller.onEmailChanged,
@@ -68,7 +226,7 @@ class LoginScreen extends GetView<AuthController> {
 
                   SizedBox(height: 3.h),
 
-                  // ── Password field ──────────────────────
+                  // Password field
                   Obx(
                     () => TextFormField(
                       onChanged: controller.onPasswordChanged,
@@ -165,6 +323,37 @@ class LoginScreen extends GetView<AuthController> {
                               ),
                       ),
                     ),
+                  ),
+                  SizedBox(height: 2.h),
+
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 3.h),
+                    child: Row(
+                      children: [
+                        const Expanded(child: Divider(color: AppColors.dark)),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 3.w),
+                          child: Text(AppString.or, style: AppFont.font14,),
+                        ),
+                        const Expanded(child: Divider(color : AppColors.dark)),
+                      ],
+                    ),
+                  ),
+                  Row(
+                    mainAxisAlignment: .center,
+                    spacing: 5.w,
+                    children: [
+                      // Inside your login screen widget
+                      InkWell(
+                        onTap: () => controller.loginWithGoogle(),
+                        child: SvgPicture.asset(ImagesAssets.googleIcon),
+                      ),
+
+                      InkWell(
+                        onTap: () => controller.loginWithFacebook(),
+                        child: SvgPicture.asset(ImagesAssets.facebookIcon),
+                      ),
+                    ],
                   ),
                 ],
               ),

@@ -2,6 +2,7 @@ import 'package:dio_practice/api/api_services/movie_service/movie_service_api.da
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../api/api_services/auth/auth_service.dart';
 import '../../api/model/request/movie/movie_list_request.dart';
 import '../../api/model/response/movie/movie_item.dart';
 import '../../core/routes/routes_name.dart';
@@ -10,6 +11,8 @@ import '../../core/storage/secure_storage.dart';
 class HomeController extends GetxController {
   final MovieService _movieService = Get.find();
   final SecureStorage _secureStorage = Get.find();
+  final AuthService _authService = Get.find();
+
 
   var isLoading = false.obs;
   var errorMessage = ''.obs;
@@ -116,6 +119,8 @@ class HomeController extends GetxController {
 
   Future<void> logout() async {
     await _secureStorage.clearToken();
+    await _authService.signOutGoogle();
+
     Get.offAllNamed(RoutesName.login);
   }
 }

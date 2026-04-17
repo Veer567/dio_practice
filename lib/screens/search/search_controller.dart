@@ -6,8 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 class SearchyController extends GetxController {
-  final SearchService _searchService =
-      Get.find(); // or SearchService() if not using Get.find
+  final SearchService _searchService = SearchService();// or SearchService() if not using Get.find
 
   final searchController = TextEditingController();
 

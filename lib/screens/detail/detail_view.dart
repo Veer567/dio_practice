@@ -2,8 +2,10 @@ import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio_practice/core/Component/similar_movie_card.dart';
+import 'package:dio_practice/core/constants.dart';
 import 'package:dio_practice/res/app_colors.dart';
 import 'package:dio_practice/res/font.dart';
+import 'package:dio_practice/res/spaces.dart';
 import 'package:dio_practice/res/string.dart';
 import 'package:dio_practice/screens/detail/detail_controller.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +19,6 @@ class DetailScreen extends GetView<DetailController> {
 
   @override
   Widget build(BuildContext context) {
-
     return Obx(() {
       if (controller.isLoading.value) {
         return const Scaffold(body: Center(child: CircularProgressIndicator()));
@@ -49,7 +50,7 @@ class DetailScreen extends GetView<DetailController> {
                 SliverAppBar(
                   centerTitle: true,
                   stretch: true,
-                  expandedHeight: 40.h,
+                  expandedHeight: 76.sp,
                   pinned: true,
 
                   leading: IconButton(
@@ -88,17 +89,19 @@ class DetailScreen extends GetView<DetailController> {
                         // Centered poster card
                         Center(
                           child: Padding(
-                            padding: EdgeInsets.only(top: 5.h),
+                            padding: EdgeInsets.only(top: Constants.padding20),
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(
+                                Constants.cornerRadius16,
+                              ),
                               child: movie.posterUrl != null
                                   ? CachedNetworkImage(
-                                    imageUrl: movie.posterUrl!,
-                                    width: 45.w,
-                                    height: 30.h,
-                                    fit: BoxFit.contain,
-                                  )
-                                  : SizedBox(width: 45.w, height: 30.h),
+                                      imageUrl: movie.posterUrl!,
+                                      width: 55.sp,
+                                      height: 65.sp,
+                                      fit: BoxFit.contain,
+                                    )
+                                  : SpaceH20(),
                             ),
                           ),
                         ),
@@ -108,10 +111,9 @@ class DetailScreen extends GetView<DetailController> {
                 ),
                 SliverToBoxAdapter(
                   child: Padding(
-                    padding: EdgeInsets.all(4.w).copyWith(bottom: 5.h),
+                    padding: EdgeInsets.all(Constants.padding16),
                     child: Column(
                       children: [
-
                         //Meta-Data
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -134,7 +136,7 @@ class DetailScreen extends GetView<DetailController> {
                             ),
                           ],
                         ),
-                        SizedBox(height: 2.h),
+                        SpaceH10(),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -144,7 +146,7 @@ class DetailScreen extends GetView<DetailController> {
                               size: 18.sp,
                             ),
 
-                            SizedBox(width: 1.w),
+                            SpaceW3(),
                             Text(
                               movie.voteAverage.toStringAsFixed(1),
                               style: AppFont.font16.copyWith(
@@ -153,25 +155,25 @@ class DetailScreen extends GetView<DetailController> {
                             ),
                           ],
                         ),
-                        SizedBox(height: 2.h),
+                        SpaceH20(),
 
                         //Share&download
                         Row(
                           mainAxisAlignment: .center,
                           children: [
                             _trailerButton(),
-                            SizedBox(width: 4.w),
+                            SpaceW10(),
                             _iconActionButton(Icons.download_outlined),
-                            SizedBox(width: 4.w),
+                            SpaceW10(),
                             _iconActionButton(Icons.open_in_new_outlined),
                           ],
                         ),
-                        SizedBox(height: 4.h),
+                        SpaceH40(),
 
                         //Storyline
                         _title(AppString.storyline),
 
-                        SizedBox(height: 2.h),
+                        SpaceH20(),
 
                         Obx(
                           () => Text(
@@ -183,7 +185,9 @@ class DetailScreen extends GetView<DetailController> {
                             style: AppFont.storyLine,
                           ),
                         ),
-                        SizedBox(height: 1.h),
+
+                        SpaceH10(),
+
                         Obx(
                           () => GestureDetector(
                             onTap: controller.toggleExpanded,
@@ -198,12 +202,14 @@ class DetailScreen extends GetView<DetailController> {
                             ),
                           ),
                         ),
-                        SizedBox(height: 4.h),
+
+                        SpaceH40(),
 
                         //Cast details
                         _title(AppString.castCrew),
 
-                        SizedBox(height: 2.h),
+                        SpaceH20(),
+
                         Obx(() {
                           if (controller.cast.isEmpty) return SizedBox();
                           return SizedBox(
@@ -217,15 +223,17 @@ class DetailScreen extends GetView<DetailController> {
                           );
                         }),
 
-                        SizedBox(height: 4.h),
+                     SpaceH40(),
 
                         //Similar Movies
                         _title(AppString.similar),
 
-                        SizedBox(height: 2.h),
+                        SpaceH20(),
                         Obx(() {
                           if (controller.similar.isEmpty) return SizedBox();
-                          final isTablet = MediaQuery.of(Get.context!).size.shortestSide >= 600;
+                          final isTablet =
+                              MediaQuery.of(Get.context!).size.shortestSide >=
+                              600;
 
                           return SizedBox(
                             height: isTablet ? 30.h : 25.h,
@@ -263,7 +271,7 @@ class DetailScreen extends GetView<DetailController> {
 
   //_dividerLine Widget
   Widget _dividerLine() => Padding(
-    padding: EdgeInsets.symmetric(horizontal: 2.w),
+    padding: EdgeInsets.symmetric(horizontal: Constants.padding20),
     child: SizedBox(
       height: 2.h,
       child: VerticalDivider(color: AppColors.dark),
@@ -274,11 +282,10 @@ class DetailScreen extends GetView<DetailController> {
   Widget _trailerButton() {
     return ElevatedButton.icon(
       style: ElevatedButton.styleFrom(
-
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
-        padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 1.h),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+        padding: EdgeInsets.symmetric(horizontal: Constants.padding20, vertical: Constants.padding10),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Constants.cornerRadius30)),
       ),
       icon: const Icon(Icons.play_arrow),
       label: Text(
@@ -295,10 +302,10 @@ class DetailScreen extends GetView<DetailController> {
   // Download & Share
   Widget _iconActionButton(IconData icon) {
     return Container(
-      padding: const EdgeInsets.all(10),
+      padding:  EdgeInsets.all(Constants.padding12),
       decoration: BoxDecoration(
         color: AppColors.dark200,
-        borderRadius: BorderRadius.circular(40),
+        borderRadius: BorderRadius.circular(Constants.cornerRadius40),
       ),
       child: Icon(icon, color: AppColors.primary, size: 20.sp),
     );
@@ -331,10 +338,10 @@ class DetailScreen extends GetView<DetailController> {
 class CastCard extends GetResponsiveWidget {
   final CastMember member;
 
-   CastCard({super.key, required this.member});
+  CastCard({super.key, required this.member});
 
   @override
-  Widget? phone() => _buildCard(
+  Widget? phone() =>   _buildCard(
     radius: 28,
     nameWidth: 20.w,
     nameHeight: 2.h,
@@ -372,7 +379,7 @@ class CastCard extends GetResponsiveWidget {
                 ? Text(member.name[0], style: AppFont.font18)
                 : null,
           ),
-          SizedBox(width: 2.w),
+          SpaceW8(),
           // ── Name & Character ───────────────────────
           Column(
             mainAxisAlignment: MainAxisAlignment.center,

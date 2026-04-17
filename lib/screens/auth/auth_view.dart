@@ -1,20 +1,20 @@
+import 'package:dio_practice/core/constants.dart';
+import 'package:dio_practice/res/app_colors.dart';
 import 'package:dio_practice/res/font.dart';
 import 'package:dio_practice/res/images_assets.dart';
+import 'package:dio_practice/res/spaces.dart';
 import 'package:dio_practice/res/string.dart';
-import 'package:dio_practice/res/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
-
 import 'auth_controller.dart';
 
 class LoginScreen extends GetView<AuthController> {
   LoginScreen({super.key});
 
-  static const OutlineInputBorder textFieldBorder = OutlineInputBorder(
+  static OutlineInputBorder textFieldBorder = OutlineInputBorder(
     borderSide: BorderSide(color: AppColors.grey),
-    borderRadius: BorderRadius.all(Radius.circular(20)),
+    borderRadius: BorderRadius.all(Radius.circular(Constants.cornerRadius20)),
   );
 
   final _formKey = GlobalKey<FormState>();
@@ -24,11 +24,11 @@ class LoginScreen extends GetView<AuthController> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text(AppString.login, style: AppFont.font16),
+        title: Text(''),
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: EdgeInsets.all(Constants.padding20),
           child: Form(
             key: _formKey,
 
@@ -38,170 +38,16 @@ class LoginScreen extends GetView<AuthController> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(AppString.hi, style: AppFont.font24),
-                  SizedBox(height: 1.h),
+
+                  spaceH15,
+
                   Text(
                     textAlign: .center,
                     AppString.welcomeBack,
                     style: AppFont.font14.copyWith(),
                   ),
 
-                  SizedBox(height: 6.h),
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+                  spaceH50,
 
                   // Username field
                   TextFormField(
@@ -224,7 +70,7 @@ class LoginScreen extends GetView<AuthController> {
                     },
                   ),
 
-                  SizedBox(height: 3.h),
+                  SpaceH30(),
 
                   // Password field
                   Obx(
@@ -261,7 +107,8 @@ class LoginScreen extends GetView<AuthController> {
                     ),
                   ),
 
-                  SizedBox(height: 2.h),
+                  SpaceH20(),
+
                   Align(
                     alignment: .centerEnd,
                     child: Text(
@@ -274,17 +121,17 @@ class LoginScreen extends GetView<AuthController> {
                     ),
                   ),
 
-                  SizedBox(height: 2.h),
+                  SpaceH20(),
                   // ── Error message ─
                   Obx(
                     () => controller.errorMessage.value.isNotEmpty
                         ? Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
+                            padding:  EdgeInsets.only(bottom: Constants.padding12),
                             child: Text(
                               controller.errorMessage.value,
-                              style: const TextStyle(
+                              style:  TextStyle(
                                 color: Colors.red,
-                                fontSize: 13,
+                                fontSize: constants.fontSize14px,
                               ),
                             ),
                           )
@@ -292,12 +139,12 @@ class LoginScreen extends GetView<AuthController> {
                   ),
 
                   // ── Login button
-                  SizedBox(height: 4.h),
+                  SpaceH30(),
 
                   Obx(
                     () => SizedBox(
                       width: .maxFinite,
-                      height: 6.h,
+                      height: Constants.loginButtonHeight,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,
@@ -309,8 +156,8 @@ class LoginScreen extends GetView<AuthController> {
                         child: controller.isLoading.value
                             ? CircularProgressIndicator(
                                 constraints: BoxConstraints(
-                                  minWidth: 22,
-                                  minHeight: 22,
+                                  minWidth: Constants.size28px,
+                                  minHeight: Constants.size28px,
                                 ),
 
                                 color: AppColors.white,
@@ -324,24 +171,29 @@ class LoginScreen extends GetView<AuthController> {
                       ),
                     ),
                   ),
-                  SizedBox(height: 2.h),
+
+                  SpaceH20(),
 
                   Padding(
-                    padding: EdgeInsets.symmetric(vertical: 3.h),
+                    padding: EdgeInsets.symmetric(
+                      vertical: Constants.padding16,
+                    ),
                     child: Row(
                       children: [
                         const Expanded(child: Divider(color: AppColors.dark)),
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 3.w),
-                          child: Text(AppString.or, style: AppFont.font14,),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: Constants.padding10,
+                          ),
+                          child: Text(AppString.or, style: AppFont.font14),
                         ),
-                        const Expanded(child: Divider(color : AppColors.dark)),
+                        const Expanded(child: Divider(color: AppColors.dark)),
                       ],
                     ),
                   ),
                   Row(
                     mainAxisAlignment: .center,
-                    spacing: 5.w,
+                    spacing: Constants.padding20,
                     children: [
                       // Inside your login screen widget
                       InkWell(

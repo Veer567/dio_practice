@@ -1,4 +1,5 @@
 
+import 'package:dio_practice/core/constants.dart';
 import 'package:dio_practice/res/string.dart';
 import 'package:dio_practice/screens/search/search_controller.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +31,7 @@ class SearchScreen extends GetView<SearchyController> {
 
             pinned: true,
             title: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4.0),
+              padding:  EdgeInsets.symmetric(horizontal: Constants.padding6),
               child: TextField(
                 controller: controller.searchController,
                 style: const TextStyle(color: Colors.white),
@@ -94,7 +95,7 @@ class SearchScreen extends GetView<SearchyController> {
           // Search Results Grid
           Obx(() => controller.searchResults.isNotEmpty
               ? SliverPadding(
-            padding: const EdgeInsets.all(20),
+            padding:  EdgeInsets.all(Constants.padding20),
             sliver: SliverGrid(
               delegate: SliverChildBuilderDelegate(
                     (context, i) => SimilarMovieCard(movie: controller.searchResults[i]),

@@ -1,7 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio_practice/core/routes/route.dart';
 import 'package:dio_practice/core/routes/routes_name.dart';
-import 'package:dio_practice/intial_bindind.dart';
 import 'package:dio_practice/res/string.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +42,7 @@ class MyApp extends StatelessWidget {
       initialRoute: RoutesName.splash,
       getPages: AppRoutes.pages,
 
-      initialBinding: InitialBinding(),
+
     );
   }
 }

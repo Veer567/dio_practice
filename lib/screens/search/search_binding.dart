@@ -8,10 +8,7 @@ import 'search_controller.dart';
 class SearchBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<SearchService>(
-          () => SearchService(),
-    );
-    // Get.put<ApiClient>(ApiClient(), permanent: true );
+
 
     Get.lazyPut<SearchyController>(() => SearchyController());
   }

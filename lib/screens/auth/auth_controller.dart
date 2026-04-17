@@ -7,8 +7,8 @@ import '../../core/routes/routes_name.dart';
 
 class AuthController extends GetxController {
   // Dependencies
-  final AuthService _authService = Get.find();
-  final SecureStorage _secureStorage = Get.find();
+  final AuthService _authService =AuthService();
+  // final SecureStorage _secureStorage = SecureStorage();
 
   // Reactive state
   var isLoading = false.obs;
@@ -49,7 +49,7 @@ class AuthController extends GetxController {
       if (response.data == null) {
         throw Exception("Invalid response from server");
       }
-      await _secureStorage.saveToken(response.data!);
+      await SecureStorage.saveToken(response.data!);
 
       // Navigate to home, clearing the login screen from the stack
       Get.offAllNamed(RoutesName.home);

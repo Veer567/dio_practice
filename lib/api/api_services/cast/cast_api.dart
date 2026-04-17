@@ -1,7 +1,4 @@
 import 'package:dio_practice/api/api_end_point.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
-
 import '../../api_client.dart';
 import '../../model/common/api_response.dart';
 import '../../model/request/movie/movie_list_request.dart';

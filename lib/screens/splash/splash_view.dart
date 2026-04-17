@@ -1,4 +1,5 @@
 import 'package:dio_practice/res/font.dart';
+import 'package:dio_practice/res/spaces.dart';
 import 'package:dio_practice/res/string.dart';
 import 'package:dio_practice/screens/splash/splash_controller.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +21,7 @@ class SplashScreen extends GetView<SplashController> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image.asset(ImagesAssets.appLogo),
-             SizedBox(height: 3.h),
+             SpaceH30(),
             Text(AppString.appName ,style: AppFont.splash1)
           ],
         ),

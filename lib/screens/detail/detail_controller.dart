@@ -13,7 +13,7 @@ import '../../api/model/response/movie/movie_detail_response.dart';
 
 class DetailController extends GetxController {
   final MovieService _movieService = Get.find();
-  final CastService _castService = Get.find();
+  final CastService _castService =  CastService();
 
   var movie = Rxn<MovieDetailResponse>();
 

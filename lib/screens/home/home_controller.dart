@@ -10,7 +10,6 @@ import '../../core/storage/secure_storage.dart';
 
 class HomeController extends GetxController {
   final MovieService _movieService = Get.find();
-  final SecureStorage _secureStorage = Get.find();
   final AuthService _authService = Get.find();
 
 
@@ -118,7 +117,7 @@ class HomeController extends GetxController {
   }
 
   Future<void> logout() async {
-    await _secureStorage.clearToken();
+    await SecureStorage.clearToken();
     await _authService.signOutGoogle();
 
     Get.offAllNamed(RoutesName.login);

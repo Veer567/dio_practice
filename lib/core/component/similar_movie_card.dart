@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:dio_practice/core/constants.dart';
 import 'package:dio_practice/res/app_colors.dart';
 import 'package:dio_practice/res/font.dart';
+import 'package:dio_practice/res/spaces.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -56,7 +58,7 @@ class SimilarMovieCard extends GetResponsiveWidget<DetailController> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(Constants.cornerRadius12),
               child: movie.posterUrl != null
                   ? CachedNetworkImage(
                 imageUrl: movie.posterUrl!,
@@ -80,12 +82,14 @@ class SimilarMovieCard extends GetResponsiveWidget<DetailController> {
                 child: const Icon(Icons.image),
               ),
             ),
-            SizedBox(height: 1.h),
+
+            SpaceH10(),
+
             SizedBox(
               width: textWidth,
               child: Text(
                 movie.title,
-                maxLines: 2,
+                maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppFont.font14.copyWith(
                   color: AppColors.white,

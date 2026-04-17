@@ -18,14 +18,13 @@ Error? → catchError() → human readable message
 Returns ApiResponse<T> back to controller*/
 
 // Global instance — import this in services
-final client = ApiClient();
+final client = ApiClient.shared;
 
 class ApiClient {
-  static final ApiClient _instance = ApiClient._internal();
+  static final ApiClient shared = ApiClient();
 
-  factory ApiClient() => _instance;
 
-  ApiClient._internal() {
+  ApiClient() {
     authDio = _createAuthClient();
     tmdbDio = _createTmdbClient();
   }

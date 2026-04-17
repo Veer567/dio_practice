@@ -8,8 +8,7 @@ import '../../core/routes/routes_name.dart';
 import '../../core/storage/secure_storage.dart';
 
 class SplashController extends GetxController {
-  final SecureStorage _storage = Get.find();
-  final AuthService _authService = Get.find();
+  final AuthService _authService = AuthService();
 
   @override
   void onReady() {
@@ -24,7 +23,7 @@ class SplashController extends GetxController {
     final firebaseUser =  _authService.currentUser;
 
     // Check API token session
-    final isLoggedIn = await _storage.isLoggedIn();
+    final isLoggedIn = await SecureStorage.isLoggedIn();
 
     Get.offAllNamed(
       (firebaseUser != null || isLoggedIn) ? RoutesName.home : RoutesName.login,

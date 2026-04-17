@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">dio_practice</string>
+    <string name="facebook_app_id">1265592671773990</string>
+    <string name="fb_login_protocol_scheme">fb1265592671773990</string>
+    <string name="facebook_client_token">fdc91995b7ed123ff4f67069009321ae</string>
+</resources>

@@ -6,10 +6,8 @@ import 'package:get/get.dart';
 class HomeBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<MovieService>(() => MovieService( ) , fenix: true);
-    Get.lazyPut<HomeController>(() => HomeController());
+    Get.lazyPut<MovieService>(() => MovieService());
     Get.lazyPut<AuthService>(() => AuthService());
-
-
+    Get.lazyPut<HomeController>(() => HomeController());
   }
 }

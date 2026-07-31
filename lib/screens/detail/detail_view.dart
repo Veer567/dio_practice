@@ -28,7 +28,7 @@ class DetailScreen extends GetView<DetailController> {
           controller.movie.value == null) {
         //
         return Scaffold(
-          body: Center(child: Text(controller.errorMessage.value ?? 'Error')),
+          body: Center(child: Text(controller.errorMessage.value ?? AppString.error)),
         );
       }
 
@@ -132,7 +132,7 @@ class DetailScreen extends GetView<DetailController> {
                               Icons.movie_filter_outlined,
                               movie.genres.isNotEmpty
                                   ? movie.genres.first
-                                  : 'N/A',
+                                  : AppString.na,
                             ),
                           ],
                         ),
@@ -143,7 +143,7 @@ class DetailScreen extends GetView<DetailController> {
                             Icon(
                               Icons.star,
                               color: AppColors.amber,
-                              size: 18.sp,
+                              size: Constants.size20px,
                             ),
 
                             SpaceW3(),
@@ -213,7 +213,7 @@ class DetailScreen extends GetView<DetailController> {
                         Obx(() {
                           if (controller.cast.isEmpty) return SizedBox();
                           return SizedBox(
-                            height: 7.h,
+                            height : Constants.castCard,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount: controller.cast.take(10).length,
@@ -229,14 +229,12 @@ class DetailScreen extends GetView<DetailController> {
                         _title(AppString.similar),
 
                         SpaceH20(),
+
                         Obx(() {
                           if (controller.similar.isEmpty) return SizedBox();
-                          final isTablet =
-                              MediaQuery.of(Get.context!).size.shortestSide >=
-                              600;
 
                           return SizedBox(
-                            height: isTablet ? 30.h : 25.h,
+                            height: Constants.similarCardHeight,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount: controller.similar.length,
@@ -262,8 +260,8 @@ class DetailScreen extends GetView<DetailController> {
   Widget _metaPill(IconData icon, String label) {
     return Row(
       children: [
-        Icon(icon, color: AppColors.whiteGray, size: 16.sp),
-        SizedBox(width: 1.w),
+        Icon(icon, color: AppColors.whiteGray, size: Constants.size16px),
+        SpaceW2(),
         Text(label, style: AppFont.font14.copyWith(color: AppColors.whiteGray)),
       ],
     );
@@ -273,7 +271,7 @@ class DetailScreen extends GetView<DetailController> {
   Widget _dividerLine() => Padding(
     padding: EdgeInsets.symmetric(horizontal: Constants.padding20),
     child: SizedBox(
-      height: 2.h,
+      height: Constants.padding16,
       child: VerticalDivider(color: AppColors.dark),
     ),
   );
@@ -307,7 +305,7 @@ class DetailScreen extends GetView<DetailController> {
         color: AppColors.dark200,
         borderRadius: BorderRadius.circular(Constants.cornerRadius40),
       ),
-      child: Icon(icon, color: AppColors.primary, size: 20.sp),
+      child: Icon(icon, color: AppColors.primary, size: Constants.size24px),
     );
   }
 

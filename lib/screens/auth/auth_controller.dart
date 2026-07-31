@@ -1,4 +1,5 @@
 // controllers/auth/auth_controller.dart
+import 'package:dio_practice/res/string.dart';
 import 'package:get/get.dart';
 import '../../api/api_services/auth/auth_service.dart';
 import '../../api/model/request/login/login_request.dart';
@@ -7,7 +8,7 @@ import '../../core/routes/routes_name.dart';
 
 class AuthController extends GetxController {
   // Dependencies
-  final AuthService _authService =AuthService();
+  final AuthService _authService = Get.find();
   // final SecureStorage _secureStorage = SecureStorage();
 
   // Reactive state
@@ -35,7 +36,7 @@ class AuthController extends GetxController {
 
     // Basic validation
     if (_email.isEmpty || _password.isEmpty) {
-      errorMessage.value = 'Please enter email and password';
+      errorMessage.value = AppString.enterEmailPassword;
       return;
     }
 
@@ -47,7 +48,7 @@ class AuthController extends GetxController {
 
       // Save token to secure storage
       if (response.data == null) {
-        throw Exception("Invalid response from server");
+        throw Exception(AppString.invalidResponse);
       }
       await SecureStorage.saveToken(response.data!);
 
@@ -64,8 +65,8 @@ class AuthController extends GetxController {
   String _parseError(dynamic e) {
     // Customize based on your ApiResponse error structure
     return e.toString().contains('401')
-        ? 'Invalid username or password'
-        : 'Something went wrong. Please try again.';
+        ? AppString.invalid
+        : AppString.something;
   }
 
   // Google Sign-In
@@ -77,7 +78,7 @@ class AuthController extends GetxController {
       if (userCredential == null) return;
       Get.offAllNamed(RoutesName.home);
     } catch (e) {
-      errorMessage.value = 'Google Sign-In failed. Please try again.';
+      errorMessage.value = AppString.googleFailed;
     } finally {
       isLoading.value = false;
     }

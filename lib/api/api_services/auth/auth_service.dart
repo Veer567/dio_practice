@@ -53,20 +53,16 @@ class AuthService {
         permissions: ['email', 'public_profile'],
       );
 
-      // 👇 Add this to see exact status
-      print('Facebook Login Status: ${result.status}');
-      print('Facebook Login Message: ${result.message}');
+
 
       if (result.status != LoginStatus.success) return null;
 
-      print('Access Token: ${result.accessToken?.tokenString}');
 
       final OAuthCredential credential =
       FacebookAuthProvider.credential(result.accessToken!.tokenString);
 
       return await _firebaseAuth.signInWithCredential(credential);
     } catch (e) {
-      print('Facebook Sign-In Error: $e');
       rethrow;
     }
   }

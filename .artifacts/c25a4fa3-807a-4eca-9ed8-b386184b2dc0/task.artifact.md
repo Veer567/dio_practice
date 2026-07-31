@@ -1,0 +1,5 @@
+- [x] Update `ApiClient` for thread-safety and robust headers
+    - [x] Add `Accept` and `User-Agent` headers
+    - [x] Move header modifications to per-request `Options`
+    - [x] Add API Key fallback mechanism
+- [x] Verify fix by observing logs and UI

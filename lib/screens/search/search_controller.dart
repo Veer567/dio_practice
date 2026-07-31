@@ -2,11 +2,12 @@ import 'dart:async';
 import 'package:dio_practice/api/api_services/search/search_api.dart';
 import 'package:dio_practice/api/model/request/movie/search_service.dart'; // Make sure this is correct
 import 'package:dio_practice/api/model/response/movie/movie_item.dart';
+import 'package:dio_practice/res/string.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 class SearchyController extends GetxController {
-  final SearchService _searchService = SearchService();// or SearchService() if not using Get.find
+  final SearchService _searchService = Get.find();
 
   final searchController = TextEditingController();
 
@@ -62,11 +63,11 @@ class SearchyController extends GetxController {
       if (response.isSuccess && response.data != null) {
         searchResults.assignAll(response.data!.results);
       } else {
-        errorMessage.value = response.message ?? 'Something went wrong';
+        errorMessage.value = response.message ?? AppString.something;
         searchResults.clear();
       }
     } catch (e) {
-      errorMessage.value = 'Failed to search movies';
+      errorMessage.value = AppString.failed;
       searchResults.clear();
     } finally {
       isLoading.value = false;

@@ -50,8 +50,11 @@ class Constants {
    static final double movieImageWidth = Device.screenType == ScreenType.tablet
       ? 50.sp
       : 40.sp;
+   static final double similarCardHeight = Device.screenType == ScreenType.tablet
+      ? 50.sp
+      : 70.sp;
 
-
+  static final double castCard = 27.sp;
   final double fontSize28px = 22.sp;
   final double fontSize24px = 20.sp;
   final double fontSize20px = 18.sp;

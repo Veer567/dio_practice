@@ -12,6 +12,10 @@ class AppString {
   static const String pass = 'Password';
   static const String passReq = 'Password is required';
   static const String passShort = 'Password must be at least 6 characters';
+  static const String enterEmailPassword ='Please enter email and password';
+  static const String invalidResponse ='Invalid response from server';
+  static const String googleFailed ='Google Sign-In failed. Please try again.';
+  static const String facebookFailed ='Facebook Sign-In failed. Please try again.';
 
   static const String welcomeBack =
       'Welcome back! Please enter \n your details';
@@ -35,6 +39,24 @@ class AppString {
   static const String castCrew = 'Cast & Crew';
   static const String trailer = 'Trailer';
   static const String similar = 'Similar Movies';
+  static const String error = 'Error';
+  static const String na = 'N/A';
+
+  //Error messages
+  static const String connectionTimeout = 'Connection timed out. Check your internet.';
+  static const String tooLong = 'Server took too long to respond.';
+  static const String requestTimeout = 'Request timed out while sending.';
+  static const String noInternet = 'No internet connection.';
+  static const String badRequest = 'Bad request.';
+  static const String invalid = 'Invalid credentials.';
+  static const String denied = 'Access denied.';
+  static const String not = 'Not found.';
+  static const String serverError = 'Server error.';
+  static const String requestCancelled = 'Request cancelled.';
+  static const String something = 'Something went wrong.';
+  static const String failed = 'Failed to search movies';
+  static const String failedLoad = 'Failed to load movie';
+
 
 
 }

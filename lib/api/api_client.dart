@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:dio_practice/api/api_end_point.dart';
 import 'package:dio_practice/api/model/common/api_response.dart';
+import 'package:dio_practice/res/string.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 /*Service calls request()
@@ -32,13 +33,13 @@ class ApiClient {
   late final Dio authDio;
   late final Dio tmdbDio;
 
-  // ── Base client factory ──────────────────────
+  //  Base client factory 
   Dio _createBaseClient(String baseUrl) {
     return Dio(
       BaseOptions(
         baseUrl: baseUrl,
-        connectTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 10),
+        connectTimeout: const Duration(seconds: 15),
+        receiveTimeout: const Duration(seconds: 15),
         headers: {'Content-Type': ApiEndPoint.mimeJson},
       ),
     );
@@ -57,7 +58,12 @@ class ApiClient {
       // Injects api_key into every request automatically
       InterceptorsWrapper(
         onRequest: (options, handler) {
-          options.queryParameters['api_key'] = dotenv.env['API_KEY'];
+          final apiKey = dotenv.env['API_KEY'] ?? ApiEndPoint.tmdbApiKey;
+          options.queryParameters['api_key'] = apiKey;
+          // More realistic headers
+          options.headers['Accept'] = 'application/json';
+          options.headers['User-Agent'] = 'Mozilla/5.0 (Linux; Android 10; Pixel 4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Mobile Safari/537.36';
+          options.headers['Connection'] = 'keep-alive';
           handler.next(options);
         },
       ),
@@ -68,20 +74,11 @@ class ApiClient {
 
   // getApiClient
   // Returns the correct Dio instance based on isAuth flag
-  // Optionally overrides Content-Type (e.g. for multipart)
-  Future<Dio> getApiClient({
-    String? content = ApiEndPoint.mimeJson,
-    bool isAuth = false,
-  }) async {
-    final dio = isAuth ? authDio : tmdbDio;
-    // Override Content-Type if needed (e.g multipart/form-data)
-    if (content != null) {
-      dio.options.headers['Content-Type'] = content;
-    }
-    return dio;
+  Future<Dio> getApiClient({bool isAuth = false}) async {
+    return isAuth ? authDio : tmdbDio;
   }
 
-  // ── Central request method ───────────────────
+  //  Central request method 
   // All HTTP calls go through here — services never touch Dio directly
   Future<ApiResponse<T>> request<T>({
     required String url,
@@ -90,10 +87,17 @@ class ApiClient {
     dynamic data,
     required T Function(Map<String, dynamic>) fromJson,
     bool isAuth = false,
+    String? content = ApiEndPoint.mimeJson,
     CancelToken? cancelToken,
   }) async {
     try {
       final dio = await getApiClient(isAuth: isAuth);
+      
+      // Use per-request Options instead of modifying global Dio options
+      final options = Options(
+        headers: content != null ? {'Content-Type': content} : null,
+      );
+
       late Response response;
       switch (method) {
         case HttpMethod.get:
@@ -101,6 +105,7 @@ class ApiClient {
             url,
             queryParameters: queryParams,
             cancelToken: cancelToken,
+            options: options,
           );
           break;
         case HttpMethod.post:
@@ -108,16 +113,17 @@ class ApiClient {
             url,
             data: data,
             queryParameters: queryParams,
+            options: options,
           );
           break;
         case HttpMethod.put:
-          response = await dio.put(url, data: data);
+          response = await dio.put(url, data: data, options: options);
           break;
         case HttpMethod.patch:
-          response = await dio.patch(url, data: data);
+          response = await dio.patch(url, data: data, options: options);
           break;
         case HttpMethod.delete:
-          response = await dio.delete(url, data: data);
+          response = await dio.delete(url, data: data, options: options);
           break;
       }
       return ApiResponse.fromJson(response.data, fromJson);
@@ -126,7 +132,7 @@ class ApiClient {
     }
   }
 
-  // ── catchError ───────────────────────────────
+  //  catchError 
   ApiResponse<T> catchError<T>(DioException error) {
     return ApiResponse.error(_getErrorMessage(error));
   }
@@ -134,45 +140,45 @@ class ApiClient {
   String _getErrorMessage(DioException e) {
     switch (e.type) {
       case DioExceptionType.connectionTimeout:
-        return 'Connection timed out. Check your internet.';
+        return AppString.connectionTimeout;
       case DioExceptionType.receiveTimeout:
-        return 'Server took too long to respond.';
+        return AppString.tooLong;
       case DioExceptionType.sendTimeout:
-        return 'Request timed out while sending.';
+        return AppString.requestTimeout;
       case DioExceptionType.connectionError:
-        return 'No internet connection.';
+        return AppString.noInternet;
       case DioExceptionType.badResponse:
         final serverMsg = e.response?.data is Map
             ? e.response?.data['message'] as String?
             : null;
         switch (e.response?.statusCode) {
           case 400:
-            return serverMsg ?? 'Bad request.';
+            return serverMsg ?? AppString.badRequest;
           case 401:
-            return serverMsg ?? 'Invalid credentials.';
+            return serverMsg ?? AppString.invalid;
           case 403:
-            return serverMsg ?? 'Access denied.';
+            return serverMsg ?? AppString.denied;
           case 404:
-            return serverMsg ?? 'Not found.';
+            return serverMsg ?? AppString.not;
           case 500:
-            return serverMsg ?? 'Server error.';
+            return serverMsg ?? AppString.serverError;
           default:
             return serverMsg ?? 'Error \${e.response?.statusCode}';
         }
       case DioExceptionType.cancel:
-        return 'Request cancelled.';
+        return AppString.requestCancelled;
       default:
-        return 'Something went wrong.';
+        return AppString.something;
     }
   }
 
-  // ── LogInterceptor ───────────────────────────
+  //  LogInterceptor 
   LogInterceptor _logInterceptor() => LogInterceptor(
     request: true,
+    requestHeader: true, // Show headers to debug
     requestBody: true,
     responseBody: true,
-    responseHeader: false,
-    requestHeader: false,
+    responseHeader: true,
     error: true,
   );
 }

@@ -37,11 +37,15 @@ class HomeController extends GetxController {
   void init(TickerProvider vsync) {
     tabController = TabController(length: 2, vsync: vsync);
 
-    fetchPopular();
-    fetchTrending();
+    _initialLoad();
 
     popularScroll.addListener(_onPopularScroll);
     trendingScroll.addListener(_onTrendingScroll);
+  }
+
+  Future<void> _initialLoad() async {
+    await fetchPopular();
+    await fetchTrending();
   }
 
   @override
